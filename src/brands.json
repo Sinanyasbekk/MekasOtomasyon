@@ -1,0 +1,218 @@
+[
+  {
+    "name": "Schneider Electric",
+    "image": "/assets/Schneider_Electric_2007.svg_-1536x464.webp"
+  },
+  {
+    "name": "AVEVA",
+    "image": "/assets/Aveva_logo.svg_.webp"
+  },
+  {
+    "name": "Siemens",
+    "image": "/assets/Siemens-Logo-1536x512.png"
+  },
+  {
+    "name": "ABB",
+    "image": "/assets/ABB_logo.svg_.webp"
+  },
+  {
+    "name": "Delta Electronics",
+    "image": "/assets/DELTA_Electronics_Logo.png"
+  },
+  {
+    "name": "Eaton",
+    "image": "/assets/Eaton_Corporation_logo.svg_-1536x422.webp"
+  },
+  {
+    "name": "Mitsubishi Electric",
+    "image": "/assets/Mitsubishi_Electric_logo.svg_.webp"
+  },
+  {
+    "name": "Omron",
+    "image": "/assets/OMRON_Logo.svg_-1536x365.webp"
+  },
+  {
+    "name": "Veichi",
+    "image": "/assets/veichi-logo.png"
+  },
+  {
+    "name": "GMT",
+    "image": "/assets/cropped-gmtcnt-favicon3.png"
+  },
+  {
+    "name": "Telemecanique",
+    "image": "/assets/Telemecanique_Logo.svg_.webp"
+  },
+  {
+    "name": "Turck",
+    "image": "/assets/turck_logo_download.jpg"
+  },
+  {
+    "name": "Fatek",
+    "image": "/assets/logo-banner.png"
+  },
+  {
+    "name": "SICK",
+    "image": "/assets/sick-optic-electronic-1-logo-png-transparent-1536x1536.png"
+  },
+  {
+    "name": "Leuze",
+    "image": "/assets/Leuze_logo_red_cmyk_PNG.png"
+  },
+  {
+    "name": "KATLA",
+    "image": "/assets/Katlax.webp"
+  },
+  {
+    "name": "ifm",
+    "image": "/assets/Ifm_electronic_gmbh_Logo_PRINT_1000x1000px.svg_.webp"
+  },
+  {
+    "name": "Baumer",
+    "image": "/assets/Baumer_Logo.svg_.webp"
+  },
+  {
+    "name": "Phoenix Contact",
+    "image": "/assets/Phoenix_Contact_Logo.svg_-1536x435.webp"
+  },
+  {
+    "name": "WAGO",
+    "image": "/assets/unnamed-1.png"
+  },
+  {
+    "name": "Weidmüller",
+    "image": "/assets/unnamed.png"
+  },
+  {
+    "name": "Molwex",
+    "image": "/assets/Wago-logo.png"
+  },
+  {
+    "name": "Cembre",
+    "image": "/assets/molwex-logo.png"
+  },
+  {
+    "name": "Mutlusan",
+    "image": "/assets/Cembre_Logo.svg_-1536x356.webp"
+  },
+  {
+    "name": "HD Hyundai Electric",
+    "image": "/assets/brand_1738656642_67a1cb8261ffe.png"
+  },
+  {
+    "name": "Klemsan",
+    "image": "/assets/HDHYUNDAI-ELECTRIC_CI-scaled-1-1536x361.webp"
+  },
+  {
+    "name": "Relpol",
+    "image": "/assets/images-1.png"
+  },
+  {
+    "name": "Finder",
+    "image": "/assets/elkom-otomasyon-relpol-logo.png"
+  },
+  {
+    "name": "Panasonic",
+    "image": "/assets/logo-finder.png"
+  },
+  {
+    "name": "Öznur",
+    "image": "/assets/Panasonic_logo.svg_.webp"
+  },
+  {
+    "name": "Harting",
+    "image": "/assets/Adsiz-tasarim-2024-01-19T122419.770.png"
+  },
+  {
+    "name": "Bemis",
+    "image": "/assets/Harting-Logo.svg_.webp"
+  },
+  {
+    "name": "EMAS",
+    "image": "/assets/bemis-logo-1536x617.jpg"
+  },
+  {
+    "name": "Entes",
+    "image": "/assets/emas-logo.png"
+  },
+  {
+    "name": "Hensel",
+    "image": "/assets/entes-logo.png"
+  },
+  {
+    "name": "Autonics",
+    "image": "/assets/Hensel_Logo_4c.png"
+  },
+  {
+    "name": "Tense",
+    "image": "/assets/autonics-logo-1536x682.png"
+  },
+  {
+    "name": "Legrand",
+    "image": "/assets/logo-tr-black.png"
+  },
+  {
+    "name": "Teltonika",
+    "image": "/assets/images.png"
+  },
+  {
+    "name": "Secomea",
+    "image": "/assets/TELTONIKA-LOGO-BLUE-RGB-scaled-1-1536x299.png"
+  },
+  {
+    "name": "Moxa",
+    "image": "/assets/secomea-black-logo.png"
+  },
+  {
+    "name": "Elimko",
+    "image": "/assets/Moxa_Unternehmen_logo.svg_-1536x236.webp"
+  },
+  {
+    "name": "Klemsan",
+    "image": "/assets/logo-1.png"
+  },
+  {
+    "name": "Tense",
+    "image": "/assets/elimko_logo-2-400x400-1-320x150-1.webp"
+  },
+  {
+    "name": "Philips",
+    "image": "/assets/8pNrXSb1hce3B5FStmv8tXPM.png"
+  },
+  {
+    "name": "Prysmian",
+    "image": "/assets/tense-logo.png"
+  },
+  {
+    "name": "Nexans",
+    "image": "/assets/Philips_logo_new.svg_.webp"
+  },
+  {
+    "name": "Kablo",
+    "image": "/assets/images-2.png"
+  },
+  {
+    "name": "Erse Kablo",
+    "image": "/assets/Logo_Nexans.svg_-1536x442.webp"
+  },
+  {
+    "name": "Birtaş Kablo",
+    "image": "/assets/main-logo.png"
+  },
+  {
+    "name": "EAE",
+    "image": "/assets/erse-kablo-logo.png.webp"
+  },
+  {
+    "name": "Öznur Kablo",
+    "image": "/assets/BIRTAS-KAPLO.jpg"
+  },
+  {
+    "name": "İş Ortağı 53",
+    "image": "/assets/sb1202.jpeg"
+  },
+  {
+    "name": "İş Ortağı 54",
+    "image": "/assets/oznur-kablo-logo.png"
+  }
+]

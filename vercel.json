@@ -1,0 +1,8 @@
+{
+  "redirects": [
+    { "source": "/about", "destination": "/#hakkimizda", "permanent": true },
+    { "source": "/services", "destination": "/#hizmetler", "permanent": true },
+    { "source": "/contact", "destination": "/#iletisim", "permanent": true },
+    { "source": "/elektrik-cozumleri", "destination": "/#elektrik-sistemleri", "permanent": true }
+  ]
+}
