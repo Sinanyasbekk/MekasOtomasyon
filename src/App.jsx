@@ -61,9 +61,11 @@ function Footer({ legal = false }) {
 
 function QuoteForm() {
   const [status, setStatus] = useState('')
+  const [statusKind, setStatusKind] = useState('')
   const [subject, setSubject] = useState('')
   const [submitting, setSubmitting] = useState(false)
-  const formId = import.meta.env.VITE_FORMSPREE_ID?.trim()
+  const configuredFormId = import.meta.env.VITE_FORMSPREE_ID?.trim() || ''
+  const formId = /^[a-z0-9]{8,}$/i.test(configuredFormId) ? configuredFormId : ''
   useEffect(() => {
     const fromHash = new URLSearchParams(window.location.search).get('konu')
     if (fromHash) setSubject(fromHash)
@@ -73,6 +75,7 @@ function QuoteForm() {
     const form = event.currentTarget
     const data = new FormData(form)
     setStatus('')
+    setStatusKind('')
     if (formId) {
       setSubmitting(true)
       try {
@@ -81,12 +84,17 @@ function QuoteForm() {
           headers: { Accept: 'application/json' },
           body: data,
         })
-        if (!response.ok) throw new Error('Form gönderilemedi')
+        if (!response.ok) {
+          if (response.status === 429) throw new Error('Çok fazla talep gönderildi. Lütfen biraz bekleyip tekrar deneyin.')
+          throw new Error('Talep gönderilemedi. Bilgileriniz formda duruyor; lütfen tekrar deneyin veya bize e-posta gönderin.')
+        }
         form.reset()
         setSubject('')
+        setStatusKind('success')
         setStatus('Talebiniz gönderildi. En kısa sürede sizinle iletişime geçeceğiz.')
-      } catch {
-        setStatus('Talep gönderilemedi. Lütfen tekrar deneyin veya bize e-posta gönderin.')
+      } catch (error) {
+        setStatusKind('error')
+        setStatus(error instanceof Error && error.message.startsWith('Çok fazla talep') ? error.message : 'Talep gönderilemedi. Bilgileriniz formda duruyor; lütfen tekrar deneyin veya bize e-posta gönderin.')
       } finally {
         setSubmitting(false)
       }
@@ -103,6 +111,7 @@ function QuoteForm() {
     ].join('\n')
     const href = `mailto:info@mekasotomasyon.com?subject=${encodeURIComponent(`MEKAS Teklif Talebi: ${data.get('subject')}`)}&body=${encodeURIComponent(body)}`
     window.location.href = href
+    setStatusKind('info')
     setStatus('E-posta uygulamanızda teklif taslağı açıldı. Göndermek için e-postayı onaylayın.')
   }
   return <form className="quote-form" onSubmit={submit}>
@@ -117,8 +126,8 @@ function QuoteForm() {
     <label>Ürün veya proje ihtiyacınız <span>*</span><textarea name="message" rows="4" required placeholder="İhtiyacınızı kısaca anlatın..." /></label>
     <label className="consent"><input type="checkbox" name="kvkk_acknowledged" value="yes" required /><span><a href="/kvkk/" target="_blank" rel="noopener noreferrer">İletişim Formu Aydınlatma Metni</a>'ni okudum. *</span></label>
     <button className="button form-submit" type="submit" disabled={submitting}>{submitting ? 'Gönderiliyor...' : formId ? 'Teklif talebi gönder' : 'E-posta taslağı oluştur'} <Arrow diagonal /></button>
-    {!formId && <p className="form-note">Form, bilgilerinizi e-posta uygulamanızda bir taslağa dönüştürür.</p>}
-    {status && <p role="status" className="form-status">{status}</p>}
+    {!formId && <p className="form-note">Form gönderimi hazırlanıyor. Bu düğme e-posta uygulamanızda gönderilmeye hazır bir taslak açar.</p>}
+    {status && <p role={statusKind === 'error' ? 'alert' : 'status'} className={`form-status form-status-${statusKind}`}>{status}</p>}
   </form>
 }
 

@@ -13,7 +13,7 @@ npm run dev
 
 ## Teklif formu
 
-Formspree panelinde yeni bir form oluşturup hedef e-postayı `info@mekasotomasyon.com` olarak ayarlayın. Verilen form kimliğini `.env.local` dosyasına yazın:
+Formspree panelinde yeni bir form oluşturup hedef e-postayı `info@mekasotomasyon.com` olarak ayarlayın ve doğrulayın. Form bağlantısındaki `/f/` sonrasındaki kimliği `.env.local` dosyasına yazın; e-posta adresi form kimliği değildir:
 
 ```env
 VITE_FORMSPREE_ID=FORM_KIMLIGINIZ
