@@ -2,4 +2,6 @@ node_modules/
 dist/
 .vite/
 .npm-cache/
+.env.local
 .DS_Store
+mekas-hostinger-release.zip

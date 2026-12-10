@@ -13,7 +13,15 @@ npm run dev
 
 ## Teklif formu
 
-Sunucu uç noktası tanımlanmadığı için teklif formu, doldurulan bilgilerle ziyaretçinin e-posta uygulamasında bir taslak açar. Talep, ziyaretçi bu e-postayı gönderdiğinde MEKAS'a ulaşır. Formun doğrudan teslim etmesi istenirse bir form API'si veya sunucu uç noktası bağlanmalıdır.
+Formspree panelinde yeni bir form oluşturup hedef e-postayı `info@mekasotomasyon.com` olarak ayarlayın. Verilen form kimliğini `.env.local` dosyasına yazın:
+
+```env
+VITE_FORMSPREE_ID=FORM_KIMLIGINIZ
+```
+
+Geliştirme sunucusunu yeniden başlatın veya `npm run build` komutunu tekrar çalıştırın. Form kimliği ayarlandığında teklif formu Formspree'ye doğrudan gönderilir ve ziyaretçiye sonuç mesajı gösterilir. Kimlik ayarlanmadığında e-posta taslağı açılır. `VITE_` ile başlayan değerler tarayıcıya dahil edilir; buraya gizli API anahtarı koymayın.
+
+Canlı yayına alırken aynı `VITE_FORMSPREE_ID` değerini barındırma platformunun ortam değişkenlerine ekleyip yeniden derleyin. Bir deneme talebi göndererek Formspree panelindeki kayıt ve hedef e-posta bildirimini doğrulayın.
 
 ## Yönlendirmeler
 

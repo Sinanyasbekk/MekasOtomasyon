@@ -4,7 +4,7 @@ import { legalDocuments } from './legal.js'
 
 const asset = (name) => `/assets/${name}`
 const logo = asset('2016767f-f312-44e7-b6c0-e176bfe24a4b-e1783272997809.png')
-const address = 'Sanayi Mah. 60021 Nolu Cadde No:26 Şehitkamil / Gaziantep'
+const address = 'Sanayi Mah. 60021 Nolu Cadde No:22 Şehitkamil / Gaziantep'
 const mapUrl = 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(address)
 
 const services = [
@@ -62,13 +62,36 @@ function Footer({ legal = false }) {
 function QuoteForm() {
   const [status, setStatus] = useState('')
   const [subject, setSubject] = useState('')
+  const [submitting, setSubmitting] = useState(false)
+  const formId = import.meta.env.VITE_FORMSPREE_ID?.trim()
   useEffect(() => {
     const fromHash = new URLSearchParams(window.location.search).get('konu')
     if (fromHash) setSubject(fromHash)
   }, [])
-  function submit(event) {
+  async function submit(event) {
     event.preventDefault()
-    const data = new FormData(event.currentTarget)
+    const form = event.currentTarget
+    const data = new FormData(form)
+    setStatus('')
+    if (formId) {
+      setSubmitting(true)
+      try {
+        const response = await fetch(`https://formspree.io/f/${encodeURIComponent(formId)}`, {
+          method: 'POST',
+          headers: { Accept: 'application/json' },
+          body: data,
+        })
+        if (!response.ok) throw new Error('Form gönderilemedi')
+        form.reset()
+        setSubject('')
+        setStatus('Talebiniz gönderildi. En kısa sürede sizinle iletişime geçeceğiz.')
+      } catch {
+        setStatus('Talep gönderilemedi. Lütfen tekrar deneyin veya bize e-posta gönderin.')
+      } finally {
+        setSubmitting(false)
+      }
+      return
+    }
     const body = [
       `Ad Soyad: ${data.get('name')}`,
       `Firma: ${data.get('company') || 'Belirtilmedi'}`,
@@ -92,9 +115,9 @@ function QuoteForm() {
     </div>
     <label>Talep konusu <span>*</span><select name="subject" required value={subject} onChange={e => setSubject(e.target.value)}><option value="">Seçiniz</option><option>Endüstriyel otomasyon</option><option>Elektrik sistemleri</option><option>Mühendislik danışmanlığı</option><option>Ürün tedariği</option>{applications.map(item => <option key={item.title}>{item.title}</option>)}</select></label>
     <label>Ürün veya proje ihtiyacınız <span>*</span><textarea name="message" rows="4" required placeholder="İhtiyacınızı kısaca anlatın..." /></label>
-    <label className="consent"><input type="checkbox" required /><span><a href="/kvkk/" target="_blank" rel="noopener noreferrer">İletişim Formu Aydınlatma Metni</a>'ni okudum. *</span></label>
-    <button className="button form-submit" type="submit">E-posta taslağı oluştur <Arrow diagonal /></button>
-    <p className="form-note">Form, bilgilerinizi e-posta uygulamanızda bir taslağa dönüştürür.</p>
+    <label className="consent"><input type="checkbox" name="kvkk_acknowledged" value="yes" required /><span><a href="/kvkk/" target="_blank" rel="noopener noreferrer">İletişim Formu Aydınlatma Metni</a>'ni okudum. *</span></label>
+    <button className="button form-submit" type="submit" disabled={submitting}>{submitting ? 'Gönderiliyor...' : formId ? 'Teklif talebi gönder' : 'E-posta taslağı oluştur'} <Arrow diagonal /></button>
+    {!formId && <p className="form-note">Form, bilgilerinizi e-posta uygulamanızda bir taslağa dönüştürür.</p>}
     {status && <p role="status" className="form-status">{status}</p>}
   </form>
 }

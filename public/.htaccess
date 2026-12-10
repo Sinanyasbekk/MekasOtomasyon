@@ -1,0 +1,14 @@
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+
+  # Eski WordPress adresleri ilgili yeni bölüme gider.
+  RewriteRule ^about/?$ /#hakkimizda [R=301,L,NE]
+  RewriteRule ^services/?$ /#hizmetler [R=301,L,NE]
+  RewriteRule ^contact/?$ /#iletisim [R=301,L,NE]
+  RewriteRule ^elektrik-cozumleri/?$ /#elektrik-sistemleri [R=301,L,NE]
+
+  # React uygulamasının /kvkk/ gibi doğrudan açılan adresleri.
+  RewriteCond %{REQUEST_FILENAME} !-f
+  RewriteCond %{REQUEST_FILENAME} !-d
+  RewriteRule ^ index.html [L]
+</IfModule>
